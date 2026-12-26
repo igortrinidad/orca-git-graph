@@ -1,0 +1,142 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "git-graph",
+  "name": "Git Graph",
+  "version": "0.1.0",
+  "description": "An interactive Git graph in the center pane: branches, tags, stashes, commit details, comparison and Git actions.",
+  "engines": {
+    "orca": ">=1.4.291"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker/main.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "launcher",
+        "title": "Git Graph",
+        "icon": {
+          "path": "M2 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M5 9v6M2 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M12 3v18M16 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M16 15.7A9 9 0 0 0 19 9",
+          "mode": "stroke"
+        },
+        "entry": "src/panel/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "customEditors": [
+      {
+        "id": "graph",
+        "title": "Git Graph",
+        "extensions": [
+          ".orca-git-graph"
+        ],
+        "entry": "src/editor/index.html",
+        "frame": "isolated"
+      }
+    ],
+    "settings": [
+      {
+        "key": "pageSize",
+        "title": "Commits per page",
+        "description": "How many commits load at a time.",
+        "type": "integer",
+        "default": 300,
+        "minimum": 50,
+        "maximum": 1000
+      },
+      {
+        "key": "order",
+        "title": "Commit order",
+        "type": "string",
+        "enum": [
+          "date",
+          "topo",
+          "author-date"
+        ],
+        "enumLabels": [
+          "Commit date",
+          "Topological",
+          "Author date"
+        ],
+        "default": "date"
+      },
+      {
+        "key": "dateFormat",
+        "title": "Date format",
+        "type": "string",
+        "enum": [
+          "datetime",
+          "date",
+          "relative"
+        ],
+        "enumLabels": [
+          "Date and time",
+          "Date",
+          "Relative"
+        ],
+        "default": "datetime"
+      },
+      {
+        "key": "graphStyle",
+        "title": "Graph style",
+        "type": "string",
+        "enum": [
+          "rounded",
+          "angular"
+        ],
+        "enumLabels": [
+          "Rounded",
+          "Angular"
+        ],
+        "default": "rounded"
+      },
+      {
+        "key": "firstParent",
+        "title": "Only follow the first parent",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "muteMerges",
+        "title": "Mute merge commits",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "muteNonAncestors",
+        "title": "Mute commits not in HEAD",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "fetchPrune",
+        "title": "Prune when fetching",
+        "description": "Removes remote branches that no longer exist on the remote when Fetch is pressed.",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "showSignature",
+        "title": "Show commit signatures",
+        "description": "Verifies the signature of the commit whose details are open.",
+        "type": "boolean",
+        "default": false
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    }
+  ]
+}
